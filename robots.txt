@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://aquarium.universalgaming.us/sitemap.xml
