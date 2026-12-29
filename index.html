@@ -47,6 +47,7 @@
   <meta name="twitter:image" content="https://projects.universalgaming.us/social-preview-v3.png">
   <meta name="twitter:image:alt" content="Universal Gaming Network project banner">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"UGN Tank","url":"https://aquarium.universalgaming.us/","description":"Build a living 3D aquarium. Design habitats, discover marine life and explore a calming interactive aquarium world from Universal Gaming Network."}</script>
+<style>#ugn-visit-counter{display:inline-flex;align-items:center;vertical-align:middle;width:max-content;max-width:100%;padding:4px 7px;border:1px solid #514373;border-radius:6px;background:#10162a;color:#e6edff;font:600 11px/1.2 system-ui,sans-serif;letter-spacing:0;white-space:nowrap;pointer-events:none;box-sizing:border-box}#ugn-visit-counter img{display:block;height:20px;width:auto;max-width:100%;object-fit:contain}#ugn-visit-counter[hidden],#ugn-visit-counter [hidden]{display:none!important}</style>
 </head>
 <body>
   <div id="scene" aria-label="Interactive three-dimensional aquarium" role="img"></div><div id="vignette"></div><div id="grain"></div>
@@ -57,7 +58,7 @@
     <div class="top-actions"><button class="btn ghost hide-mobile" id="btn-random">✦ Surprise me</button><button class="btn ghost hide-mobile" id="btn-photo">◉ Photo</button><button class="btn primary" id="btn-save">↓ Save tank</button></div>
   </header>
   <aside class="sidebar" id="sidebar">
-    <div class="sidebar-head"><div class="eyebrow">Your personal aquarium studio</div><h1>Make it yours.</h1><p>Create a sanctuary. Discover new creatures. Stay as long as you like.</p></div>
+    <div class="sidebar-head"><div class="eyebrow">Your personal aquarium studio</div><span id="ugn-visit-counter" title="Total page visits, including repeat visits" hidden><span id="ugn-visit-fallback" role="status">Visits: …</span><img id="ugn-visit-badge" alt="Total page visits, including repeat visits" height="20" referrerpolicy="no-referrer" hidden></span><h1>Make it yours.</h1><p>Create a sanctuary. Discover new creatures. Stay as long as you like.</p></div>
     <nav class="tabs" aria-label="Aquarium customizer">
       <button class="tab active" data-tab="life"><span class="tab-icon">🐠</span>Life</button><button class="tab" data-tab="habitat"><span class="tab-icon">🪸</span>Habitat</button><button class="tab" data-tab="water"><span class="tab-icon">💧</span>Water</button><button class="tab" data-tab="mood"><span class="tab-icon">☀️</span>Mood</button><button class="tab" data-tab="studio"><span class="tab-icon">⚙️</span>Studio</button>
     </nav>
@@ -99,5 +100,21 @@
   <div id="toast" role="status" aria-live="polite"></div>
   <div id="welcome" class="welcome"><div class="welcome-inner"><div class="micro">✦ Welcome to UGN Tank ✦</div><h2>A world beneath<br>the surface.</h2><p>Build your own underwater refuge, fill it with life, and watch the world move at its own peaceful pace.</p><button class="btn primary" id="enter">Enter your aquarium &nbsp; ↗</button><small>100% browser-based · Desktop & mobile · No account required</small></div></div>
   <script type="module" src="./src/main.js"></script>
+<script>
+/* UGN public page-visit counter; no requests on local previews. */
+(function(){
+ const official=location.hostname==="aquarium.universalgaming.us";
+ const legacy=location.hostname==='universal-gaming.github.io'&&(location.pathname==="/UGN-Tank"||location.pathname.startsWith("/UGN-Tank/"));
+ if(location.protocol!=='https:'||(!official&&!legacy))return;
+ const counter=document.getElementById('ugn-visit-counter'),fallback=document.getElementById('ugn-visit-fallback'),badge=document.getElementById('ugn-visit-badge');
+ if(!counter||!fallback||!badge||badge.hasAttribute('src'))return;
+ counter.hidden=false;
+ const unavailable=()=>{badge.hidden=true;fallback.hidden=false;fallback.textContent='Visits: —';counter.title='Visit counter unavailable';};
+ const timeout=setTimeout(unavailable,10000);
+ badge.onload=()=>{clearTimeout(timeout);badge.hidden=false;fallback.hidden=true;counter.title='Total page visits, including repeat visits';};
+ badge.onerror=()=>{clearTimeout(timeout);unavailable();};
+ badge.src="https://hits.sh/universal-gaming.github.io/UGN-Tank.svg?view=total&style=flat-square&label=Visits&color=4b367f&labelColor=10162a";
+})();
+</script>
 </body>
 </html>
