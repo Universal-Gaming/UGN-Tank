@@ -48,6 +48,13 @@
   <meta name="twitter:image:alt" content="Universal Gaming Network project banner">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"UGN Tank","url":"https://aquarium.universalgaming.us/","description":"Build a living 3D aquarium. Design habitats, discover marine life and explore a calming interactive aquarium world from Universal Gaming Network."}</script>
 <style>#ugn-visit-counter{display:inline-flex;align-items:center;vertical-align:middle;width:max-content;max-width:100%;padding:4px 7px;border:1px solid #514373;border-radius:6px;background:#10162a;color:#e6edff;font:600 11px/1.2 system-ui,sans-serif;letter-spacing:0;white-space:nowrap;pointer-events:none;box-sizing:border-box}#ugn-visit-counter img{display:block;height:20px;width:auto;max-width:100%;object-fit:contain}#ugn-visit-counter[hidden],#ugn-visit-counter [hidden]{display:none!important}</style>
+
+<style id="ugn-brain-button-style">
+a.ugn-brain-button{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:.35em;max-width:100%;padding:.45em .7em;border:1px solid #67dfff99;border-radius:9px;background:linear-gradient(125deg,#111e3d,#2a1650);color:#e7faff!important;font:700 12px/1.35 system-ui,sans-serif;letter-spacing:.01em;text-decoration:none!important;text-transform:none;white-space:normal;text-align:center;box-shadow:0 0 10px #9b6bff35,inset 0 1px #ffffff18;vertical-align:middle}
+a.ugn-brain-button::before{content:"✦";color:#9beaff;font-size:1.1em}
+a.ugn-brain-button:hover{background:linear-gradient(125deg,#20476a,#583480);border-color:#a3f1ff}
+a.ugn-brain-button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+</style>
 </head>
 <body>
   <div id="scene" aria-label="Interactive three-dimensional aquarium" role="img"></div><div id="vignette"></div><div id="grain"></div>
@@ -58,7 +65,7 @@
     <div class="top-actions"><button class="btn ghost hide-mobile" id="btn-random">✦ Surprise me</button><button class="btn ghost hide-mobile" id="btn-photo">◉ Photo</button><button class="btn primary" id="btn-save">↓ Save tank</button></div>
   </header>
   <aside class="sidebar" id="sidebar">
-    <div class="sidebar-head"><div class="eyebrow">Your personal aquarium studio</div><span id="ugn-visit-counter" title="Total page visits, including repeat visits" hidden><span id="ugn-visit-fallback" role="status">Visits: …</span><img id="ugn-visit-badge" alt="Total page visits, including repeat visits" height="20" referrerpolicy="no-referrer" hidden></span><h1>Make it yours.</h1><p>Create a sanctuary. Discover new creatures. Stay as long as you like.</p><p><a style="color:var(--aqua)" href="https://discord.universalgaming.us/">UGN Discord communities</a> · <a style="color:var(--aqua)" href="https://brain.universalgaming.us/">UGN Brain ↗</a></p></div>
+    <div class="sidebar-head"><div class="eyebrow">Your personal aquarium studio</div><span id="ugn-visit-counter" title="Total page visits, including repeat visits" hidden><span id="ugn-visit-fallback" role="status">Visits: …</span><img id="ugn-visit-badge" alt="Total page visits, including repeat visits" height="20" referrerpolicy="no-referrer" hidden></span><h1>Make it yours.</h1><p>Create a sanctuary. Discover new creatures. Stay as long as you like.</p><p><a style="color:var(--aqua)" href="https://discord.universalgaming.us/">UGN Discord communities</a> · <a style="color:var(--aqua)" href="https://brain.universalgaming.us/" class="ugn-brain-button">UGN Studios Brain</a></p></div>
     <nav class="tabs" aria-label="Aquarium customizer">
       <button class="tab active" data-tab="life"><span class="tab-icon">🐠</span>Life</button><button class="tab" data-tab="habitat"><span class="tab-icon">🪸</span>Habitat</button><button class="tab" data-tab="water"><span class="tab-icon">💧</span>Water</button><button class="tab" data-tab="mood"><span class="tab-icon">☀️</span>Mood</button><button class="tab" data-tab="studio"><span class="tab-icon">⚙️</span>Studio</button>
     </nav>
